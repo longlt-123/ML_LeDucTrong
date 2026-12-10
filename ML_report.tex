@@ -1,0 +1,719 @@
+\documentclass[9pt, conference, a4paper, compsocconf]{IEEEtran}
+\usepackage[utf8]{vietnam}
+\usepackage{tgtermes}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\DeclareRobustCommand{\ub}{\textunderscore\allowbreak}
+\emergencystretch=1.5em
+\usepackage[top=2.7cm, bottom=5.4cm, left=2.72cm, right=2.85cm]{geometry}
+\headsep = 0.7cm
+\headheight = 1.0cm
+\footskip = 1.0cm
+\voffset = -0.74cm
+
+\usepackage{balance}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\usepackage{cite}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\usepackage{multirow}
+\pgfplotsset{compat=1.17}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes,calc,fit}
+\renewcommand{\sectionmark}[1]{\markright{\MakeUppercase{#1}}{}}
+\renewcommand{\headrulewidth}{0pt}
+
+\ifCLASSINFOpdf
+  \DeclareGraphicsExtensions{.pdf,.jpeg,.png,.jpg}
+\else
+  \DeclareGraphicsExtensions{.eps}
+\fi
+\usepackage{array}
+
+\usepackage{caption}
+\captionsetup{
+  font={footnotesize},
+  justification=centering,
+  singlelinecheck=false
+}
+
+\makeatletter
+\def\ps@IEEEtitlepagestyle{%
+\def\@oddhead{\hfil \small{\textit{Hội thảo khoa học Quốc gia về Trí tuệ nhân tạo 2027 (FJCAI) - Đà Nẵng, 8-9/4/2027}}\hfil}%
+\def\@evenhead{\hfil\small{\textit{Hội thảo khoa học Quốc gia về Trí tuệ nhân tạo 2027 (FJCAI) - Đà Nẵng, 8-9/4/2027}}\hfil}%
+\def\@oddfoot{\scriptsize \thepage \hfil}%
+\def\@evenfoot{\scriptsize \hfil \thepage}
+}
+
+\def\@maketitle{%
+  \newpage
+  \null
+  \begin{center}%
+    {%
+      \fontsize{16}{18}\selectfont
+      \bfseries \@title \par
+    }%
+    \vskip 2.2em%
+    {%
+    \fontsize{9}{3.5}\selectfont
+      \begin{tabular}[t]{c}%
+        \@author
+      \end{tabular}\par
+    }%
+  \end{center}%
+  \par
+}
+
+\renewenvironment{abstract}
+  {\normalfont
+   \@IEEEabskeysecsize
+   \setlength{\parindent}{0pt}
+   \noindent
+   \if@twocolumn
+     \bfseries\textit{\abstractname}:
+   \else
+     \begin{center}\textbf{\abstractname}\end{center}
+   \fi}
+  {\par}
+
+\renewenvironment{IEEEkeywords}
+  {\normalfont
+   \@IEEEabskeysecsize
+   \vspace{0.3em}
+   \setlength{\parindent}{0pt}
+   \noindent
+   {\bfseries\itshape \IEEEkeywordsname: }\ignorespaces}
+  {\par}
+
+\def\IEEEbibitemsep{1.5pt plus .5pt}
+\makeatother
+
+\makeatletter
+\AtBeginDocument{
+  \renewcommand{\abstractname}{Tóm tắt}
+}
+\renewcommand{\IEEEkeywordsname}{Từ khóa}
+\makeatother
+
+\begin{document}
+\pagenumbering{gobble}
+\fontsize{9}{10}
+\selectfont
+
+\fancyhead[RE,LO]{\centering{\small{\textit{Hội thảo khoa học Quốc gia về Trí tuệ nhân tạo 2027 (FJCAI) - Đà Nẵng, 8-9/4/2027}}}}
+
+\title{Nghiên cứu và Đánh giá Tiến trình Kỹ thuật Đặc trưng kết hợp Mô hình Học máy và Học sâu cho Bài toán Phát hiện Gian lận Thẻ Thanh toán}
+
+\author{\IEEEauthorblockN{Nhóm Nghiên cứu Bài toán Card Fraud Detection}
+	\IEEEauthorblockA{Báo cáo Thực nghiệm Học máy -- Dự án Phát hiện Gian lận Thẻ Thanh toán}
+	\IEEEauthorblockA{Kho dữ liệu: \texttt{data/train.csv} (699.960 giao dịch) và \texttt{data/test.csv} (299.984 giao dịch)}
+}
+
+\maketitle
+
+\begin{abstract}
+Phát hiện gian lận thẻ thanh toán là bài toán phân loại nhị phân trên dữ liệu bảng có độ mất cân bằng lớp rất lớn, trong đó giao dịch gian lận chỉ chiếm 1,67 phần trăm tổng số giao dịch. Báo cáo này trình bày một tiến trình thực nghiệm có hệ thống từ khâu khám phá dữ liệu trên ba tập Train, Validation và Test cho đến năm giai đoạn xây dựng đặc trưng và huấn luyện mô hình. Trước tiên, bốn mô hình nền tảng gồm Logistic Regression, Decision Tree, Random Forest và XGBoost được đánh giá tuần tự qua các bước: mã hóa cơ bản 54 đặc trưng, lựa chọn đặc trưng bằng kiểm định chi bình phương còn 25 đặc trưng, biến đổi Weight of Evidence ngoài mẫu (out-of-fold) kết hợp phân rã chữ số thập phân và cặp tương tác, cùng hai kỹ thuật tăng mẫu SMOTE và ADASYN. Tiếp theo, nhóm mô hình nâng cao được triển khai và phân tích chi tiết cả về đầu vào, cơ chế toán học lẫn luồng xử lý, bao gồm mạng nơ-ron đa tầng, kiến trúc xếp chồng Random Forest kết hợp MLP, tăng cường phần dư với logit nền từ GLM hoặc MLP, mạng PLE-32 Wide and Deep ResMLP, và tổ hợp có trọng số trên không gian WoE. Kết quả trên tập Validation gồm 139.992 giao dịch cho thấy kỹ thuật WoE giúp hồi quy logistic tuyến tính đạt AP bằng 0,5257 và ROC-AUC bằng 0,9471, vượt trội mọi mô hình cây dùng mã hóa cơ bản, trong khi tổ hợp có trọng số trên WoE đạt hiệu năng cao nhất với AP bằng 0,5283 và ROC-AUC bằng 0,9474.
+\end{abstract}
+
+\begin{IEEEkeywords}
+\textbf{\textit{phát hiện gian lận thẻ; mất cân bằng dữ liệu; Weight of Evidence; lựa chọn đặc trưng; SMOTE; ADASYN; GLM-offset boosting; Wide \& Deep ResMLP.}}
+\end{IEEEkeywords}
+
+\IEEEpeerreviewmaketitle
+
+\section{Giới thiệu và Phát biểu Bài toán}
+
+Trong hệ thống thanh toán điện tử hiện đại, việc nhận diện sớm các giao dịch thẻ bất thường đóng vai trò then chốt nhằm giảm thiểu tổn thất tài chính đồng thời hạn chế làm gián đoạn trải nghiệm của khách hàng hợp lệ. Về mặt hình thức, bài toán được mô hình hóa như một bài toán phân loại nhị phân trên dữ liệu dạng bảng (tabular data): cho một vectơ đặc trưng giao dịch $\mathbf{x}_i \in \mathcal{X}$, mô hình cần ước lượng xác suất hậu nghiệm $\hat{p}_i = P(y_i = 1 \mid \mathbf{x}_i) \in [0, 1]$, trong đó $y_i = 1$ biểu thị giao dịch gian lận và $y_i = 0$ biểu thị giao dịch hợp lệ.
+
+Thách thức cốt lõi của bộ dữ liệu nghiên cứu nằm ở sự mất cân bằng nghiêm trọng: trong $699.960$ giao dịch của tệp \texttt{train.csv}, chỉ có $11.689$ giao dịch mang nhãn gian lận ($1{,}67\%$), còn lại $688.271$ giao dịch hợp lệ ($98{,}33\%$). Nếu một bộ phân loại tầm thường luôn dự đoán $y=0$, độ chính xác tổng thể (Accuracy) vẫn đạt $98{,}33\%$ dù bỏ sót toàn bộ gian lận. Do đó, quá trình đánh giá phải dựa trên khả năng xếp hạng rủi ro và chất lượng cảnh báo tại lớp thiểu số.
+
+Báo cáo này hệ thống hóa toàn bộ quy trình từ khám phá dữ liệu trên ba tập Train, Validation và Test đến đánh giá định lượng qua $5$ giai đoạn tiến hóa mô hình, theo sơ đồ tổng thể ở Hình~\ref{fig_pipeline_overview}. Mỗi kỹ thuật đặc trưng và từng mô hình học máy/học sâu đều được trình bày đầy đủ công thức toán học, đầu vào, cơ chế hoạt động, luồng chạy và phân tích điểm yếu thực nghiệm.
+
+\begin{figure*}[!t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.45cm and 0.42cm,
+  box/.style={rectangle, draw=black!75, rounded corners=2pt, align=center, font=\scriptsize, minimum height=1.05cm, inner sep=4pt, fill=blue!5},
+  adv/.style={rectangle, draw=teal!80!black, rounded corners=2pt, align=center, font=\scriptsize, minimum height=1.05cm, inner sep=4pt, fill=teal!8},
+  arr/.style={-{Stealth[length=2mm]}, thick, draw=black!70}
+]
+\node[box] (eda) {\textbf{EDA \& Chia tập}\\Train: 559.968\\Val: 139.992\\Test: 299.984};
+\node[box, right=of eda] (s1) {\textbf{GĐ 1: Cơ sở}\\One-Hot + Bool\\54 đặc trưng\\LR, DT, RF, XGB};
+\node[box, right=of s1] (s2) {\textbf{GĐ 2: Chọn ĐT}\\Kiểm định $\chi^2$\\Top $K=12$ + 13 số\\25 đặc trưng};
+\node[box, right=of s2] (s3) {\textbf{GĐ 3: WoE}\\OOF 5-fold $\times$ 3\\Thập phân + Cặp\\95 / 126 đặc trưng};
+\node[box, right=of s3] (s4) {\textbf{GĐ 4: Sampling}\\SMOTE (1:10)\\ADASYN (0,026)\\Trên 25 ĐT GĐ 2};
+\node[adv, right=of s4] (s5) {\textbf{GĐ 5: Nâng cao}\\MLP, RF+MLP, Offset\\GLM-WoE+XGB4\\PLE-32, Ensemble};
+
+\draw[arr] (eda) -- (s1);
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s2.south) -- ++(0,-0.25) -| (s4.south);
+\draw[arr] (s3) -- (s4);
+\draw[arr] (s4) -- (s5);
+\end{tikzpicture}%
+}
+\caption{Kiến trúc tổng thể 5 giai đoạn thực nghiệm từ khám phá dữ liệu đến các mô hình lai và tổ hợp nâng cao.}
+\label{fig_pipeline_overview}
+\end{figure*}
+
+\section{Khám phá và Phân tích Dữ liệu (Train, Val, Test)}
+
+\subsection{Cấu trúc Dữ liệu và Giao thức Phân chia}
+
+Dữ liệu gốc gồm hai tệp: \texttt{data/train.csv} chứa $699.960$ giao dịch có nhãn \texttt{is{\ub}fraud} và \texttt{data/test.csv} chứa $299.984$ giao dịch không có nhãn dùng để chấm điểm nộp bài (submission). Sau khi loại bỏ cột định danh \texttt{id}, mỗi giao dịch được mô tả bởi $24$ đặc trưng thuộc ba nhóm kiểu dữ liệu:
+\begin{itemize}
+    \item \textbf{13 đặc trưng số} (\texttt{float64}, \texttt{int64}): \texttt{amount{\ub}usd}, \texttt{hours{\ub}since{\ub}last{\ub}txn}, \texttt{txn{\ub}count{\ub}last{\ub}24h}, \texttt{distance{\ub}from{\ub}home{\ub}km}, \texttt{card{\ub}age{\ub}months}, \texttt{customer{\ub}age}, \texttt{account{\ub}balance{\ub}usd}, \texttt{cvv{\ub}retry{\ub}count}, \texttt{velocity{\ub}score}, \texttt{time{\ub}of{\ub}day{\ub}hour}, \texttt{day{\ub}of{\ub}week}, \texttt{merchant{\ub}risk{\ub}score}, \texttt{prior{\ub}disputes}.
+    \item \textbf{5 đặc trưng phân loại} (\texttt{str/object}): \texttt{merchant{\ub}category} (12 nhóm), \texttt{card{\ub}type} (5 nhóm), \texttt{auth{\ub}method} (5 nhóm), \texttt{channel} (5 nhóm), \texttt{device{\ub}type} (8 nhóm).
+    \item \textbf{6 đặc trưng nhị phân} (\texttt{bool}): \texttt{is{\ub}foreign{\ub}transaction}, \texttt{is{\ub}new{\ub}merchant}, \texttt{used{\ub}vpn}, \texttt{ip{\ub}country{\ub}mismatch}, \texttt{billing{\ub}shipping{\ub}mismatch}, \texttt{is{\ub}ai{\ub}generated{\ub}scam{\ub}attempt}.
+\end{itemize}
+
+Cả hai tệp đều hoàn chỉnh, không xuất hiện giá trị thiếu (\texttt{NaN = 0}). Để đánh giá nhất quán mọi kỹ thuật đặc trưng và mô hình, tệp \texttt{train.csv} được chia phân tầng (stratified split) theo \texttt{is{\ub}fraud} với tỷ lệ $80/20$ (\texttt{random{\ub}state=42}), thu được:
+\begin{itemize}
+    \item \textbf{Tập Train}: $559.968$ giao dịch ($550.617$ hợp lệ; $9.351$ gian lận, tỷ lệ $1{,}670\%$).
+    \item \textbf{Tập Val}: $139.992$ giao dịch ($137.654$ hợp lệ; $2.338$ gian lận, tỷ lệ $1{,}670\%$).
+    \item \textbf{Tập Test}: $299.984$ giao dịch (không nhãn).
+\end{itemize}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_eda_overview.pdf}
+\caption{(a) Quy mô và tỷ lệ nhãn trên ba tập Train, Val, Test; (b) Tương quan tuyến tính Pearson giữa từng đặc trưng số với nhãn \texttt{is{\ub}fraud} trên tập Train.}
+\label{fig_eda_overview}
+\end{figure}
+
+\subsection{Phân tích Đặc trưng Số và Tương quan}
+
+Bảng~\ref{tab_num_eda} tổng hợp các đại lượng thống kê vị trí (trung vị), đuôi phân phối (P99), độ lệch (skewness), tỷ lệ ngoại lệ theo quy tắc $1{,}5 \times \mathrm{IQR}$, khoảng cách Kolmogorov--Smirnov (KS) và tương quan với nhãn trên ba tập dữ liệu.
+
+\begin{table*}[!t]
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.5pt}
+\caption{Thống kê 13 đặc trưng số trên Train, Val, Test và khoảng cách phân phối Kolmogorov--Smirnov (KS)}
+\label{tab_num_eda}
+\centering
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+\textbf{Đặc trưng số} & \textbf{Trung vị (Tr / Va / Te)} & \textbf{P99 (Tr / Te)} & \textbf{Skew} & \textbf{Outl. (\%)} & \textbf{KS Tr--Va} & \textbf{KS Tr--Te} & \textbf{Corr ($y$)} \\
+\midrule
+\texttt{day{\ub}of{\ub}week} & 3,00 / 3,00 / 3,00 & 6,00 / 6,00 & 0,02 & 0,00 & 0,215 & 0,342 & 0,003 \\
+\texttt{card{\ub}age{\ub}months} & 47,0 / 47,0 / 47,0 & 60,0 / 60,0 & 0,13 & 0,32 & 0,211 & 0,235 & 0,001 \\
+\texttt{merchant{\ub}risk{\ub}score} & 34,2 / 34,2 / 34,2 & 72,0 / 71,9 & 0,62 & 1,87 & 0,345 & 0,208 & 0,126 \\
+\texttt{distance{\ub}from{\ub}home{\ub}km} & 10,21 / 10,26 / 10,27 & 47,99 / 46,84 & 1,06 & 2,43 & 0,180 & 0,205 & 0,002 \\
+\texttt{account{\ub}balance{\ub}usd} & 1382,8 / 1379,3 / 1388,5 & 9082,8 / 9082,8 & 14,46 & 4,15 & 0,228 & 0,180 & 0,002 \\
+\texttt{hours{\ub}since{\ub}last{\ub}txn} & 4,72 / 4,73 / 4,72 & 29,33 / 29,53 & 1,82 & 4,72 & 0,378 & 0,179 & -0,020 \\
+\texttt{velocity{\ub}score} & 18,6 / 18,7 / 18,7 & 46,1 / 45,9 & 0,26 & 0,62 & 0,137 & 0,156 & 0,102 \\
+\texttt{time{\ub}of{\ub}day{\ub}hour} & 12,0 / 12,0 / 12,0 & 23,0 / 23,0 & -0,06 & 0,00 & 0,251 & 0,140 & -0,001 \\
+\texttt{amount{\ub}usd} & 27,25 / 27,24 / 27,28 & 936,95 / 940,02 & 7,12 & 10,14 & 0,196 & 0,126 & 0,020 \\
+\texttt{customer{\ub}age} & 52,0 / 53,0 / 52,0 & 81,0 / 81,0 & -0,14 & 0,00 & 0,336 & 0,124 & 0,056 \\
+\texttt{prior{\ub}disputes} & 0,0 / 0,0 / 0,0 & 1,0 / 1,0 & 2,38 & 14,49 & 0,097 & 0,102 & 0,024 \\
+\texttt{txn{\ub}count{\ub}last{\ub}24h} & 3,0 / 3,0 / 3,0 & 7,0 / 7,0 & 0,44 & 0,39 & 0,228 & 0,066 & 0,059 \\
+\texttt{cvv{\ub}retry{\ub}count} & 0,0 / 0,0 / 0,0 & 1,0 / 1,0 & 3,32 & 8,27 & 0,006 & 0,007 & 0,214 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+Từ Hình~\ref{fig_eda_overview}(b), Hình~\ref{fig_corr_heatmap} và Bảng~\ref{tab_num_eda}, có thể rút ra ba nhận xét quan trọng:
+\begin{enumerate}
+    \item \textbf{Phân phối lệch phải rất mạnh ở các biến tài chính}: \texttt{account{\ub}balance{\ub}usd} có độ lệch $\gamma_1 = 14{,}46$ (trung vị $1.382{,}78$ USD nhưng P99 lên tới $9.082{,}81$ USD) và \texttt{amount{\ub}usd} có $\gamma_1 = 7{,}12$ với $10{,}14\%$ giao dịch nằm ngoài khoảng $1{,}5 \times \mathrm{IQR}$. Với các biến đếm thưa như \texttt{prior{\ub}disputes} ($14{,}49\%$) và \texttt{cvv{\ub}retry{\ub}count} ($8{,}27\%$), do $Q_1 = Q_3 = 0$ nên mọi giá trị dương đều bị đánh dấu ngoại lệ IQR dù là quan sát hợp lệ. Điều này đòi hỏi mô hình tuyến tính hoặc mạng nơ-ron phải chuẩn hóa thang đo hoặc rời rạc hóa theo phân vị, trong khi mô hình cây cần giữ nguyên giá trị đuôi.
+    \item \textbf{Tương quan tuyến tính đơn biến với nhãn ở mức yếu đến trung bình}: Biến có tương quan cao nhất với \texttt{is{\ub}fraud} là \texttt{cvv{\ub}retry{\ub}count} ($r = 0{,}214$), tiếp đến là \texttt{merchant{\ub}risk{\ub}score} ($r = 0{,}126$), \texttt{velocity{\ub}score} ($r = 0{,}102$), \texttt{txn{\ub}count{\ub}last{\ub}24h} ($r = 0{,}059$) và \texttt{customer{\ub}age} ($r = 0{,}056$). Các biến như \texttt{amount{\ub}usd} ($r = 0{,}020$) hay \texttt{time{\ub}of{\ub}day{\ub}hour} ($r = -0{,}001$) gần như không có tương quan tuyến tính trực tiếp, gợi ý sự tồn tại của quan hệ phi tuyến hoặc tương tác (ví dụ: tỷ lệ số tiền trên số dư tài khoản, hay giờ giao dịch theo chu kỳ 24 giờ).
+    \item \textbf{Đa cộng tuyến cục bộ}: Cặp \texttt{txn{\ub}count{\ub}last{\ub}24h} và \texttt{velocity{\ub}score} có tương quan Pearson cao nhất trong toàn bộ ma trận ($r = 0{,}622$ trên Train và $r \approx 0{,}62$ trên Test), phản ánh bản chất cùng đo lường cường độ giao dịch ngắn hạn. Các cặp biến số khác có $|r| < 0{,}1$.
+\end{enumerate}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_corr_heatmap.pdf}
+\caption{Ma trận tương quan Pearson giữa 13 đặc trưng số và nhãn \texttt{is{\ub}fraud} trên tập Train.}
+\label{fig_corr_heatmap}
+\end{figure}
+
+\subsection{Phân tích Đặc trưng Phân loại, Boolean và Tính Đồng nhất Phân phối}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_cat_bool_fraud.pdf}
+\caption{Tỷ lệ gian lận (\%) theo từng nhóm giá trị trên tập Train và Val: (a) \texttt{merchant{\ub}category}, (b) \texttt{auth{\ub}method}, và (c) so sánh giữa giá trị True và False của 6 cờ Boolean.}
+\label{fig_cat_bool_fraud}
+\end{figure*}
+
+Hình~\ref{fig_cat_bool_fraud} cho thấy sự phân hóa rủi ro rõ rệt ở các biến định danh hành vi:
+\begin{itemize}
+    \item Trong \texttt{merchant{\ub}category}, các nhóm \textit{Gift Cards} ($7{,}16\%$ trên Train; $7{,}84\%$ trên Val), \textit{Crypto Exchange} ($6{,}64\%$ Train; $6{,}07\%$ Val) và \textit{Gaming} ($5{,}56\%$ Train; $5{,}33\%$ Val) có tỷ lệ gian lận cao gấp $3{,}3$ đến $4{,}3$ lần mức trung bình chung ($1{,}67\%$), trong khi các nhóm chiếm tỷ trọng lớn như \textit{Online Retail} ($22{,}13\%$ giao dịch) và \textit{Groceries} ($20{,}33\%$) chỉ có tỷ lệ gian lận $1{,}11\%$.
+    \item Trong \texttt{auth{\ub}method}, giao dịch không xác thực (\textit{No Authentication}, $9{,}57\%$ tổng mẫu) có tỷ lệ gian lận $6{,}49\%$ trên Train ($6{,}28\%$ Val), cao gấp hơn $13$ lần nhóm dùng sinh trắc học (\textit{Biometric}, $0{,}49\%$).
+    \item Ngược lại, ba biến \texttt{card{\ub}type} ($1{,}48\%$--$1{,}93\%$), \texttt{channel} ($1{,}56\%$--$1{,}73\%$) và \texttt{device{\ub}type} ($1{,}61\%$--$1{,}74\%$) biến động rất hẹp quanh ngưỡng $1{,}67\%$.
+    \item Cả $6$ biến Boolean đều là tín hiệu rủi ro mạnh: \texttt{ip{\ub}country{\ub}mismatch=True} có tỷ lệ gian lận $16{,}59\%$ so với $1{,}42\%$ khi \texttt{False}; \texttt{is{\ub}ai{\ub}generated{\ub}scam{\ub}attempt=True} đạt $15{,}07\%$ so với $1{,}62\%$; \texttt{billing{\ub}shipping{\ub}mismatch=True} đạt $12{,}97\%$ so với $1{,}52\%$; \texttt{is{\ub}foreign{\ub}transaction=True} đạt $12{,}60\%$ so với $1{,}48\%$; \texttt{used{\ub}vpn=True} đạt $6{,}43\%$ và \texttt{is{\ub}new{\ub}merchant=True} đạt $4{,}65\%$.
+\end{itemize}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_dist_train_val_test.pdf}
+\caption{Đối chiếu phân phối giữa Train, Val và Test: (a) Hàm phân phối tích lũy của $\ln(1+\mathrm{amount\_usd})$, (b) Tỷ trọng nhóm \texttt{auth{\ub}method}, và (c) Boxplot chuẩn hóa giữa giao dịch hợp lệ và gian lận của bốn biến số tiêu biểu trên Train.}
+\label{fig_dist_train_val_test}
+\end{figure*}
+
+Để kiểm chứng khả năng tổng quát hóa từ tập Train sang tập Val và tập Test thực tế, chúng tôi đo khoảng cách Kolmogorov--Smirnov (KS) trên CDF thực nghiệm:
+\begin{equation}
+\mathrm{KS}(P, Q) = 100 \times \sup_{x \in \mathbb{R}} \left| F_P(x) - F_Q(x) \right| \quad (\text{điểm \%}).
+\end{equation}
+Từ Bảng~\ref{tab_num_eda} và Hình~\ref{fig_dist_train_val_test}, khoảng cách KS giữa Train và Val tối đa chỉ đạt $0{,}378$ điểm \% (\texttt{hours{\ub}since{\ub}last{\ub}txn}), và giữa Train và Test tối đa đạt $0{,}342$ điểm \% (\texttt{day{\ub}of{\ub}week}). Đối với $11$ biến phân loại và Boolean, toàn bộ các mức giá trị ở Test đều xuất hiện ở Train với chênh lệch tỷ trọng lớn nhất chỉ là $-0{,}217$ điểm \% ở \texttt{auth{\ub}method = No Authentication} ($9{,}57\%$ Train so với $9{,}35\%$ Test). Kết quả này khẳng định ba tập Train, Val và Test có phân phối đồng nhất, không có hiện tượng dịch chuyển phân phối (covariate shift).
+
+\section{Chỉ số Đánh giá và Nền tảng Toán học}
+
+Trong bối cảnh tỷ lệ gian lận chỉ chiếm $1{,}67\%$, các chỉ số đánh giá được chia thành hai nhóm: đánh giá quyết định nhị phân tại ngưỡng $\tau = 0{,}5$ và đánh giá xếp hạng xác suất độc lập ngưỡng.
+
+\subsection{Chỉ số tại Ngưỡng Quyết định $\tau$}
+Từ ma trận nhầm lẫn gồm $TP, FP, FN, TN$, ba chỉ số cho lớp gian lận ($y=1$) được định nghĩa là:
+\begin{align}
+\mathrm{Precision} &= \frac{TP}{TP + FP}, \quad \mathrm{Recall} = \frac{TP}{TP + FN}, \\
+F_1 &= \frac{2 \cdot \mathrm{Precision} \cdot \mathrm{Recall}}{\mathrm{Precision} + \mathrm{Recall}}.
+\end{align}
+Ngoài $F_1$ tại ngưỡng mặc định $\tau = 0{,}5$, báo cáo theo dõi thêm $\mathrm{Best\text{-}}F_1 = \max_{\tau} F_1(\tau)$ trên đường cong Precision--Recall nhằm phân biệt giữa \textit{chất lượng phân tách của mô hình} và \textit{lỗi lệch ngưỡng xác suất} khi áp dụng trọng số lớp hoặc lấy mẫu lại.
+
+\subsection{Chỉ số Đánh giá Xếp hạng và Hiệu chỉnh Xác suất}
+\begin{itemize}
+    \item \textbf{ROC-AUC}: Xác suất một giao dịch gian lận ngẫu nhiên được chấm điểm cao hơn một giao dịch hợp lệ ngẫu nhiên:
+    \begin{equation}
+    \mathrm{ROC\text{-}AUC} = \int_0^1 \mathrm{TPR}\!\left(\mathrm{FPR}^{-1}(u)\right) du.
+    \end{equation}
+    \item \textbf{Average Precision (AP / PR-AUC)}: Nhạy cảm hơn ROC-AUC đối với các ca dương tính giả khi lớp dương rất hiếm, tính theo tổng có trọng số độ chính xác qua các ngưỡng:
+    \begin{equation}
+    \mathrm{AP} = \sum_{n} \left(R_n - R_{n-1}\right) P_n,
+    \end{equation}
+    với $P_n, R_n$ là Precision và Recall tại ngưỡng thứ $n$.
+    \item \textbf{Binary Log-Loss}: Đo chất lượng hiệu chỉnh xác suất dự đoán $\hat{p}_i$:
+    \begin{equation}
+    \mathcal{L}_{\mathrm{BCE}} = -\frac{1}{N} \sum_{i=1}^{N} \left[ y_i \ln(\hat{p}_i) + (1 - y_i) \ln(1 - \hat{p}_i) \right].
+    \end{equation}
+\end{itemize}
+
+\section{Tiến trình Huấn luyện Cơ sở qua 4 Giai đoạn (LR, DT, RF, XGB)}
+
+Bốn mô hình cơ sở được đánh giá đồng nhất trên cùng tập Train ($559.968$) và tập Val ($139.992$, $2.338$ ca gian lận) qua bốn giai đoạn kỹ thuật đặc trưng.
+
+\subsection{Cơ chế, Đầu vào và Luồng chạy của 4 Mô hình Cơ sở}
+
+\subsubsection{Logistic Regression (GLM Nhị phân)}
+\begin{itemize}
+    \item \textbf{Đầu vào}: Vectơ đặc trưng số thực $\mathbf{x}_i \in \mathbb{R}^d$ đã chuẩn hóa $z$-score đối với các biến số liên tục ở GĐ 1, GĐ 2, GĐ 4, hoặc ma trận chỉ báo kết hợp WoE ở GĐ 3 ($d \in \{54, 25, 95\}$).
+    \item \textbf{Cơ chế và công thức}: Mô hình ước lượng tuyến tính giá trị log-odds $\eta_i = \mathbf{w}^\top \mathbf{x}_i + b$ rồi ánh xạ qua hàm sigmoid $\sigma(\eta_i) = \frac{1}{1 + e^{-\eta_i}}$. Bộ trọng số $\mathbf{w}$ được tối ưu bằng thuật toán Newton--Cholesky cực tiểu hóa hàm mất mát log-loss có điều chuẩn $L_2$:
+    \begin{equation}
+    \min_{\mathbf{w}, b} \sum_{i=1}^{N} \ln\left(1 + e^{-(2y_i - 1)(\mathbf{w}^\top \mathbf{x}_i + b)}\right) + \frac{1}{2C}\|\mathbf{w}\|_2^2.
+    \end{equation}
+    \item \textbf{Luồng chạy}: Chuẩn hóa biến số trên Train $\to$ tính $\mathbf{w}, b$ bằng Newton--Cholesky $\to$ chiếu tuyến tính trên tập Val $\to$ áp dụng $\sigma(\eta)$ thu được xác suất gian lận.
+\end{itemize}
+
+\subsubsection{Decision Tree}
+\begin{itemize}
+    \item \textbf{Đầu vào}: Ma trận đặc trưng không cần chuẩn hóa thang đo ($d \in \{54, 25, 126\}$), kết hợp trọng số lớp \texttt{class{\ub}weight='balanced'} với $w_c = \frac{N}{2 N_c}$.
+    \item \textbf{Cơ chế và công thức}: Cây phân hoạch đệ quy không gian đặc trưng theo ngưỡng ngẫu nhiên (\texttt{splitter='random'}) tối đa $8$ tầng và $50$ nút lá, chọn điểm chia cực đại hóa độ giảm bất thuần khiết Gini có trọng số:
+    \begin{align}
+    \Delta G(s) &= G(t) - \frac{W_L}{W_t} G(t_L) - \frac{W_R}{W_t} G(t_R), \\
+    G(t) &= 1 - \sum_{c\in\{0,1\}} \tilde{p}_{t,c}^2,
+    \end{align}
+    trong đó $\tilde{p}_{t,c}$ là tỷ lệ trọng số lớp $c$ tại nút $t$.
+    \item \textbf{Luồng chạy}: Khởi tạo tại nút gốc $\to$ rút ngẫu nhiên điểm chia ứng viên trên các chiều $\to$ tách nhánh đến khi đạt độ sâu tối đa $8$ hoặc $50$ lá $\to$ gán xác suất dự đoán bằng tỷ lệ lớp dương có trọng số tại lá.
+\end{itemize}
+
+\subsubsection{Random Forest}
+\begin{itemize}
+    \item \textbf{Đầu vào}: Ma trận đặc trưng dạng bảng ($d \in \{54, 25, 126\}$) với trọng số lớp $w_0=1, w_1=10$.
+    \item \textbf{Cơ chế và công thức}: Huấn luyện song song $M=100$ cây quyết định trên các mẫu bootstrap độc lập, mỗi cây bị giới hạn \texttt{max{\ub}depth=8} và \texttt{min{\ub}samples{\ub}leaf=50}, tại mỗi nút chỉ xét ngẫu nhiên $m \approx \sqrt{d}$ đặc trưng. Xác suất đầu ra là trung bình cộng trên $100$ cây:
+    \begin{equation}
+    \hat{p}_{\mathrm{RF}}(\mathbf{x}) = \frac{1}{M} \sum_{m=1}^{M} \hat{p}_m(\mathbf{x}).
+    \end{equation}
+    \item \textbf{Luồng chạy}: Lấy mẫu bootstrap $100$ lần $\to$ huấn luyện song song $100$ cây có kiểm soát kích thước lá $\to$ lấy trung bình xác suất trên toàn rừng.
+\end{itemize}
+
+\subsubsection{XGBoost (Extreme Gradient Boosting)}
+\begin{itemize}
+    \item \textbf{Đầu vào}: Ma trận đặc trưng dạng bảng ($d \in \{54, 25, 126\}$), thử nghiệm ở cả hai cấu hình \texttt{scale{\ub}pos{\ub}weight=10} (ưu tiên Recall tại $\tau=0{,}5$) và \texttt{scale{\ub}pos{\ub}weight=1} (giữ hiệu chỉnh xác suất gốc).
+    \item \textbf{Cơ chế và công thức}: Xây dựng tuần tự $T=300$ cây (\texttt{max{\ub}depth=5}, \texttt{learning{\ub}rate} $\nu=0{,}05$, \texttt{subsample=0.8}, \texttt{colsample{\ub}bytree=0.8}, điều chuẩn $\lambda=1{,}0$) theo thuật toán histogram (\texttt{tree{\ub}method='hist'}). Tại bước $t$, hàm mục tiêu khai triển Taylor bậc hai cho log-loss là:
+    \begin{equation}
+    \tilde{\mathcal{L}}^{(t)} \approx \sum_{j=1}^{K_t} \left[ G_j w_j + \frac{1}{2}\left(H_j + \lambda\right) w_j^2 \right],
+    \end{equation}
+    với $g_i = \hat{p}_i^{(t-1)} - y_i$, $h_i = \hat{p}_i^{(t-1)}(1-\hat{p}_i^{(t-1)})$ (có nhân trọng số cho lớp dương nếu $\mathrm{spw} > 1$), trọng số lá tối ưu $w_j^* = -\frac{G_j}{H_j + \lambda}$, và cập nhật cộng tính $\eta_i^{(t)} = \eta_i^{(t-1)} + \nu f_t(\mathbf{x}_i)$.
+    \item \textbf{Luồng chạy}: Khởi tạo log-odds nền $\to$ lặp $300$ vòng tính gradient và hessian trên $80\%$ mẫu và $80\%$ cột $\to$ dựng cây theo bin histogram $\to$ cộng dồn margin và qua hàm sigmoid.
+\end{itemize}
+
+\subsection{Giai đoạn 1: Mã hóa Đặc trưng Đơn giản (54 Đặc trưng)}
+
+Ở giai đoạn khởi điểm, $5$ biến phân loại được mã hóa bằng \texttt{OneHotEncoder} tạo thành $35$ cột nhị phân, $6$ biến Boolean chuyển thành $0/1$ giữ nguyên giá trị, ghép cùng $13$ biến số gốc tạo thành $54$ đặc trưng (với Logistic Regression, $13$ biến số được chuẩn hóa \texttt{StandardScaler} trên Train).
+
+Kết quả ở Bảng~\ref{tab_stages_1_to_4} cho thấy sự phân hóa ngay ở bước cơ bản:
+\begin{itemize}
+    \item \textbf{XGBoost (\texttt{spw=1})} đạt hiệu năng xếp hạng tốt nhất ở GĐ 1 với $\mathrm{AP}=0{,}5087$, $\mathrm{ROC\text{-}AUC}=0{,}9443$, và $\mathrm{LogLoss}=0{,}0462$.
+    \item \textbf{Logistic Regression} tuy là mô hình tuyến tính nhưng đạt $\mathrm{AP}=0{,}4973$ và $\mathrm{ROC\text{-}AUC}=0{,}9404$, vượt trội cả Decision Tree ($\mathrm{AP}=0{,}1970$) và Random Forest ($\mathrm{AP}=0{,}4466$).
+    \item \textbf{Điểm yếu bộc lộ}: Decision Tree đơn lẻ bị phân mảnh lá nghiêm trọng dưới trọng số \texttt{balanced}, dù đạt Recall $85{,}63\%$ nhưng tạo tới $27.513$ cảnh báo nhầm (Precision chỉ $6{,}78\%$, $F_1=0{,}1257$). Random Forest giảm cảnh báo nhầm xuống $858$ nhưng bị giới hạn độ sâu $8$ và trung bình cộng trên các cây nông làm phân tách xác suất kém sắc nét ($\mathrm{AP}=0{,}4466$). Với XGBoost, khi đặt \texttt{spw=10}, Recall tăng gấp đôi từ $30{,}84\%$ lên $61{,}89\%$ nhưng Precision rơi từ $77{,}61\%$ xuống $31{,}89\%$ và LogLoss tăng gấp đôi ($0{,}0924$) do xác suất bị đẩy lệch về phía $1$. Trong khi đó, LR không nắm bắt được các tương tác phi tuyến và ngưỡng phân tách của các biến lệch phải như \texttt{amount{\ub}usd}.
+\end{itemize}
+
+\subsection{Giai đoạn 2: Lựa chọn Đặc trưng bằng Kiểm định $\chi^2$ (25 Đặc trưng)}
+
+Để tinh giản không gian đặc trưng và loại bỏ các chiều ít thông tin như \texttt{card{\ub}type}, \texttt{channel} và \texttt{device{\ub}type}, chúng tôi áp dụng kiểm định $\chi^2$ trên $41$ cột không âm (35 cột one-hot và 6 cột boolean) của tập Train:
+\begin{equation}
+\chi^2_j = \sum_{c \in \{0, 1\}} \frac{\left(O_{j,c} - E_{j,c}\right)^2}{E_{j,c}},
+\end{equation}
+trong đó $O_{j,c}$ và $E_{j,c}$ là tần suất quan sát và tần suất kỳ vọng của tổng giá trị đặc trưng $j$ trong lớp $c$. Giữ lại $K=12$ cột điểm cao nhất ghép với $13$ biến số gốc cho ma trận $25$ đặc trưng.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_chi2_scores.pdf}
+\caption{Xếp hạng 20 đặc trưng One-Hot và Boolean có điểm $\chi^2$ cao nhất trên tập Train cùng ngưỡng chọn Top $K=12$.}
+\label{fig_chi2_scores}
+\end{figure}
+
+Như minh họa ở Hình~\ref{fig_chi2_scores}, $7$ vị trí dẫn đầu đều là các biến hành vi và rủi ro mạnh nhất (\texttt{ip{\ub}country{\ub}mismatch}: $12.273$; \texttt{auth{\ub}method{\ub}No Authentication}: $7.570$; \texttt{is{\ub}foreign{\ub}transaction}: $7.016$). Toàn bộ các biến của \texttt{card{\ub}type}, \texttt{channel} và \texttt{device{\ub}type} đều bị loại tự động.
+
+\textbf{Đánh giá cải thiện và điểm yếu}:
+\begin{itemize}
+    \item \textbf{Cải thiện}: Giảm $53{,}7\%$ số chiều ($54 \to 25$) giúp rút ngắn đáng kể thời gian huấn luyện (LR giảm từ $1{,}74\text{s} \to 0{,}98\text{s}$; DT từ $2{,}63\text{s} \to 1{,}15\text{s}$; XGB từ $7{,}58\text{s} \to 5{,}47\text{s}$). Với Decision Tree, việc loại bỏ cột nhiễu giúp giảm số cảnh báo nhầm từ $27.513$ xuống $18.974$, nâng Precision ($6{,}78\% \to 8{,}66\%$) và $F_1$ ($0{,}1257 \to 0{,}1558$).
+    \item \textbf{Điểm yếu}: Vì kiểm định $\chi^2$ chỉ xét độc lập từng cột đơn lẻ (univariate), việc cắt cứng tại $K=12$ đã loại bỏ cả các nhóm vẫn có tỷ lệ gian lận khác biệt ở Hình~\ref{fig_cat_bool_fraud} như \texttt{merchant{\ub}category{\ub}Electronics} (hạng 13 với $\chi^2 = 460{,}1$, $p = 4{,}5 \times 10^{-102}$) và \texttt{Online Retail} ($\chi^2 = 233{,}0$), cũng như triệt tiêu khả năng khai thác tương tác bậc cao với \texttt{channel}/\texttt{device{\ub}type}. Hệ quả là cả LR ($\mathrm{AP}: 0{,}4973 \to 0{,}4919$), RF ($0{,}4466 \to 0{,}4417$) và XGB ($0{,}5087 \to 0{,}5046$) đều giảm nhẹ khoảng $0{,}004$--$0{,}005$ điểm AP.
+\end{itemize}
+
+\subsection{Giai đoạn 3: Kỹ thuật Weight of Evidence (WoE) và Đặc trưng Dẫn xuất}
+
+Để khắc phục tính tuyến tính cứng nhắc và mở khóa các quan hệ phi tuyến cho cả mô hình tuyến tính lẫn mô hình cây, tập tin \texttt{train{\ub}copy copy.ipynb} (Mục 2.5) áp dụng hệ thống mã hóa \textbf{Weight of Evidence (WoE) ngoài mẫu (Out-of-Fold)} lặp lại trên $5$ fold phân tầng với $3$ seed độc lập ($42, 43, 44$). Với mỗi khóa giá trị $k$ có số mẫu $n_k$ và số ca gian lận $p_k$ trên các fold huấn luyện (còn lại khi giữ ra fold đích) có tỷ lệ nền $p_0$, xác suất gian lận được làm mượt theo công thức M-estimate:
+\begin{align}
+\hat{r}_k &= \frac{p_k + m \cdot p_0}{n_k + m}, \\
+m &= \begin{cases} 5 & \text{nếu số khóa khác } 0 < 2000, \\ 15 & \text{ngược lại.} \end{cases}
+\end{align}
+Giá trị WoE (biểu diễn độ lệch log-odds rủi ro của khóa $k$ so với tỷ lệ nền) được tính bằng:
+\begin{equation}
+\mathrm{WoE}(k) = \ln\left(\frac{\hat{r}_k}{1 - \hat{r}_k}\right) - \ln\left(\frac{p_0}{1 - p_0}\right).
+\end{equation}
+Các mức giá trị chưa từng gặp trên tập Val hoặc Test nhận $\mathrm{WoE} = 0$. Toàn bộ biến đổi WoE được tính cho $54$ nhóm khóa:
+\begin{enumerate}
+    \item $24$ cột đặc trưng gốc (\texttt{WOE{\ub}FIELDS}).
+    \item Phân rã chữ số thập phân của $6$ biến số thực (\texttt{amount{\ub}usd}, \texttt{hours{\ub}since{\ub}last{\ub}txn}, \texttt{distance{\ub}from{\ub}home{\ub}km}, \texttt{account{\ub}balance{\ub}usd}, \texttt{velocity{\ub}score}, \texttt{merchant{\ub}risk{\ub}score}): chuyển thành xu $c = \mathrm{round}(100x)$ rồi lấy $c \bmod 100$, $\lfloor c/10 \rfloor \bmod 10$, và $c \bmod 10$ ($18$ cột chữ số $+$ $18$ cột WoE tương ứng).
+    \item Chia $32$ khoảng phân vị đều (tính trên Train) cho $6$ biến số thực trên và mã hóa WoE theo chỉ số khoảng ($6$ cột WoE).
+    \item $6$ cặp tương tác đa biến (\texttt{WOE{\ub}PAIRS}): $(\text{amount},\allowbreak \text{balance})$, $(\text{merchant\_risk},\allowbreak \text{velocity})$, $(\text{auth\_method},\allowbreak \text{merchant\_category})$, $(\text{used\_vpn},\allowbreak \text{ip\_mismatch})$, $(\text{merchant\_category},\allowbreak \text{is\_foreign})$, $(\text{cvv\_retry},\allowbreak \text{auth\_method})$ ($6$ cột WoE).
+\end{enumerate}
+Từ đây tạo thành hai ma trận đầu vào: \texttt{glm{\ub}x} gồm $41$ cột chỉ báo ($6$ bool + $35$ one-hot) ghép $54$ cột WoE ($95$ chiều) cho Logistic Regression ($C=0{,}2$); và \texttt{tree{\ub}x} gồm $13$ biến số gốc $+$ $41$ chỉ báo $+$ $18$ chữ số thập phân $+$ $54$ cột WoE ($126$ chiều) cho các mô hình cây.
+
+\textbf{Đánh giá cải thiện và điểm yếu}:
+\begin{itemize}
+    \item \textbf{Bước nhảy vọt hiệu năng}: Ở Bảng~\ref{tab_stages_1_to_4}, \textbf{Logistic Regression trên WoE} tăng vọt AP từ $0{,}4919$ (GĐ 2) lên $\mathbf{0{,}5257}$ ($+0{,}0338$), ROC-AUC từ $0{,}9391$ lên $\mathbf{0{,}9471}$, và $F_1$ lên $\mathbf{0{,}4567}$ --- vượt qua toàn bộ các mô hình cây ở GĐ 1 và GĐ 2! Nguyên nhân là vì WoE $32$-khoảng phân vị đã tuyến tính hóa hoàn hảo các đường cong rủi ro phi tuyến (như \texttt{amount{\ub}usd} hay \texttt{merchant{\ub}risk{\ub}score}) về không gian log-odds cộng tính, đồng thời $6$ cặp tương tác và các chữ số thập phân bổ sung thông tin cấu trúc sinh dữ liệu mà mô hình tuyến tính vốn không tự học được. \textbf{XGBoost (\texttt{spw=1})} cũng tăng mạnh lên $\mathrm{AP}=0{,}5218$ ($+0{,}0172$), $\mathrm{AUC}=0{,}9469$; còn Decision Tree tăng $\mathrm{AP}$ lên $0{,}2043$ và $\mathrm{AUC}$ lên $0{,}9015$.
+    \item \textbf{Điểm yếu}: Trái với LR và XGB, \textbf{Random Forest} giảm nhẹ AP từ $0{,}4417$ xuống $0{,}4317$ khi mở rộng lên $126$ chiều và tốn $29{,}4\text{s}$ huấn luyện. Nguyên nhân là phép lấy mẫu con $\sqrt{126} \approx 11$ cột tại mỗi nút chia làm xác suất chọn trúng các cột WoE chủ chốt bị pha loãng bởi $18$ cột chữ số thập phân và nhiều cột WoE tương quan cao. Ngoài ra, kỹ thuật WoE đòi hỏi tính toán Out-of-Fold đa seed phức tạp để tránh rò rỉ nhãn (target leakage) và nhạy với các khóa hiếm có số mẫu nhỏ.
+\end{itemize}
+
+\subsection{Giai đoạn 4: Kỹ thuật Lấy mẫu lại (SMOTE và ADASYN)}
+
+Trên tập $25$ đặc trưng của GĐ 2 (đã chuẩn hóa $13$ biến số bằng \texttt{StandardScaler} trước khi tính khoảng cách $k$-NN), chúng tôi áp dụng hai phương pháp sinh mẫu thiểu số trên tập Train ($550.617$ hợp lệ; $9.351$ gian lận):
+\begin{itemize}
+    \item \textbf{SMOTE} ($k=5$, \texttt{sampling{\ub}strategy=0.1}): Chọn ngẫu nhiên một láng giềng $\mathbf{x}_{zi}$ trong $5$ láng giềng gần nhất cùng lớp gian lận và nội suy tuyến tính:
+    \begin{equation}
+    \mathbf{x}_{\mathrm{new}} = \mathbf{x}_i + \lambda (\mathbf{x}_{zi} - \mathbf{x}_i), \quad \lambda \sim \mathcal{U}(0, 1).
+    \end{equation}
+    Tổng số mẫu gian lận sau lấy mẫu tăng lên $55.061$ (tỷ lệ $1:10$).
+    \item \textbf{ADASYN} ($n=8$, \texttt{sampling{\ub}strategy=0.026}): Tính tỷ lệ mẫu đa số $r_i = \Delta_i / n$ trong $8$ láng giềng quanh mỗi mẫu gian lận $\mathbf{x}_i$, chuẩn hóa $\hat{r}_i = r_i / \sum_j r_j$, rồi phân bổ số lượng mẫu tổng hợp tỷ lệ thuận $g_i = \hat{r}_i G$, tập trung sinh thêm mẫu tại các vùng biên khó phân tách. Số mẫu gian lận tăng lên $16.028$.
+\end{itemize}
+
+\begin{table*}[!t]
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\caption{Kết quả đánh giá 4 mô hình cơ sở qua 4 giai đoạn kỹ thuật đặc trưng trên tập Validation (139.992 giao dịch, 2.338 gian lận)}
+\label{tab_stages_1_to_4}
+\centering
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+\textbf{Giai đoạn (Số ĐT)} & \textbf{Mô hình} & \textbf{AP} & \textbf{ROC-AUC} & \textbf{LogLoss} & \textbf{Prec@0,5} & \textbf{Rec@0,5} & \textbf{F1@0,5} & \textbf{Best-$F_1$} \\
+\midrule
+\multirow{5}{*}{GĐ 1: Cơ sở (54)}
+ & Logistic Regression & 0,4973 & 0,9404 & 0,0471 & 0,7655 & 0,3003 & 0,4313 & 0,4938 \\
+ & Decision Tree (\texttt{balanced}) & 0,1970 & 0,8919 & 0,3868 & 0,0678 & \textbf{0,8563} & 0,1257 & 0,3195 \\
+ & Random Forest (\texttt{1:10}) & 0,4466 & 0,9277 & 0,1220 & 0,5209 & 0,3991 & 0,4519 & 0,4534 \\
+ & XGBoost (\texttt{spw=10}) & 0,5067 & 0,9441 & 0,0924 & 0,3189 & 0,6189 & 0,4209 & 0,4901 \\
+ & XGBoost (\texttt{spw=1}) & 0,5087 & 0,9443 & 0,0462 & 0,7761 & 0,3084 & 0,4414 & 0,4950 \\
+\midrule
+\multirow{5}{*}{GĐ 2: Chọn $\chi^2$ (25)}
+ & Logistic Regression & 0,4919 & 0,9391 & 0,0475 & 0,7581 & 0,3015 & 0,4315 & 0,4904 \\
+ & Decision Tree (\texttt{balanced}) & 0,1893 & 0,8886 & 0,3977 & 0,0866 & 0,7699 & 0,1558 & 0,3004 \\
+ & Random Forest (\texttt{1:10}) & 0,4417 & 0,9271 & 0,1142 & 0,4051 & 0,4855 & 0,4416 & 0,4510 \\
+ & XGBoost (\texttt{spw=10}) & 0,5021 & 0,9432 & 0,0930 & 0,3143 & 0,6168 & 0,4164 & 0,4896 \\
+ & XGBoost (\texttt{spw=1}) & 0,5046 & 0,9436 & 0,0465 & 0,7598 & 0,3058 & 0,4361 & 0,4900 \\
+\midrule
+\multirow{5}{*}{GĐ 3: WoE (95 / 126)}
+ & Logistic Regression ($C=0{,}2$) & \textbf{0,5257} & \textbf{0,9471} & \textbf{0,0451} & \textbf{0,7822} & 0,3225 & 0,4567 & \textbf{0,5118} \\
+ & Decision Tree (\texttt{balanced}) & 0,2043 & 0,9015 & 0,3769 & 0,0796 & 0,8302 & 0,1452 & 0,3343 \\
+ & Random Forest (\texttt{1:10}) & 0,4317 & 0,9275 & 0,1113 & 0,3807 & 0,4936 & 0,4299 & 0,4475 \\
+ & XGBoost (\texttt{spw=10}) & 0,5149 & 0,9457 & 0,0881 & 0,3275 & 0,6292 & 0,4308 & 0,5028 \\
+ & XGBoost (\texttt{spw=1}) & 0,5218 & 0,9469 & 0,0454 & 0,7719 & 0,3084 & 0,4407 & 0,5087 \\
+\midrule
+\multirow{5}{*}{GĐ 4a: $\chi^2$+SMOTE (25)}
+ & Logistic Regression & 0,4892 & 0,9386 & 0,0763 & 0,3806 & 0,5560 & 0,4519 & 0,4870 \\
+ & Decision Tree (\texttt{balanced}) & 0,1798 & 0,8901 & 0,3215 & 0,0986 & 0,7656 & 0,1747 & 0,2910 \\
+ & Random Forest (\texttt{1:10}) & 0,3846 & 0,9260 & 0,2818 & 0,1240 & 0,7575 & 0,2131 & 0,4187 \\
+ & XGBoost (\texttt{spw=10}) & 0,4844 & 0,9385 & 0,1316 & 0,2329 & 0,6754 & 0,3463 & 0,4795 \\
+ & XGBoost (\texttt{spw=1}) & 0,4878 & 0,9397 & 0,0495 & 0,7315 & 0,3088 & 0,4343 & 0,4801 \\
+\midrule
+\multirow{5}{*}{GĐ 4b: $\chi^2$+ADASYN (25)}
+ & Logistic Regression & 0,4912 & 0,9390 & 0,0502 & 0,6528 & 0,3683 & \textbf{0,4709} & 0,4882 \\
+ & Decision Tree (\texttt{balanced}) & 0,1870 & 0,8888 & 0,3797 & 0,0936 & 0,7840 & 0,1673 & 0,3031 \\
+ & Random Forest (\texttt{1:10}) & 0,4313 & 0,9284 & 0,1532 & 0,3038 & 0,5663 & 0,3955 & 0,4442 \\
+ & XGBoost (\texttt{spw=10}) & 0,5000 & 0,9419 & 0,1059 & 0,2837 & 0,6424 & 0,3936 & 0,4877 \\
+ & XGBoost (\texttt{spw=1}) & 0,5036 & 0,9424 & 0,0469 & 0,7622 & 0,3015 & 0,4321 & 0,4902 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_stages_progression.pdf}
+\caption{Diễn biến hiệu năng của 4 mô hình cơ sở qua 5 kịch bản (GĐ 1 đến GĐ 4b): (a) Average Precision, (b) ROC-AUC, và (c) F1-score tại ngưỡng 0,5.}
+\label{fig_stages_progression}
+\end{figure*}
+
+\textbf{Đánh giá cải thiện và điểm yếu của Sampling}:
+Bảng~\ref{tab_stages_1_to_4} và Hình~\ref{fig_stages_progression} chỉ ra một phát hiện thực nghiệm rất quan trọng:
+\begin{itemize}
+    \item \textbf{Cải thiện tại ngưỡng $\tau = 0{,}5$}: SMOTE kéo Recall của Logistic Regression từ $30{,}15\%$ lên $55{,}60\%$ ($F_1: 0{,}4315 \to 0{,}4519$) và Random Forest từ $48{,}55\%$ lên $75{,}75\%$. ADASYN tăng tỷ lệ mẫu vừa phải hơn, giúp Logistic Regression đạt $\mathbf{F_1@0{,}5 = 0{,}4709}$ (cao nhất trong 4 giai đoạn ở ngưỡng $0{,}5$) nhờ giữ được Precision $65{,}28\%$ trong khi Recall đạt $36{,}83\%$, đồng thời nâng nhẹ ROC-AUC của Random Forest từ $0{,}9271$ lên $0{,}9284$.
+    \item \textbf{Điểm yếu cốt lõi}: Về mặt xếp hạng độc lập ngưỡng (AP và ROC-AUC) lẫn chất lượng $\mathrm{Best\text{-}}F_1$, \textbf{cả SMOTE lẫn ADASYN đều làm suy giảm hiệu năng} so với dữ liệu gốc (ví dụ dưới SMOTE, RF tụt AP từ $0{,}4417 \to 0{,}3846$, XGB \texttt{spw=1} tụt từ $0{,}5046 \to 0{,}4878$, LR tụt từ $0{,}4919 \to 0{,}4892$). Ba nguyên nhân chính là: (1) phép nội suy tuyến tính giữa hai mẫu gian lận trên các cột nhị phân one-hot/boolean tạo ra các giá trị phân số phi thực tế (ví dụ $0{,}37$ thay vì $\{0,1\}$); (2) ADASYN sinh nhiều mẫu quanh vùng biên đa số làm tăng nhiễu biên quyết định; và (3) tăng tỷ lệ lớp dương trong tập Train làm dịch chuyển phân phối tiên nghiệm (LogLoss của LR tăng từ $0{,}0475$ lên $0{,}0763$ với SMOTE), tác dụng tương đương việc hạ ngưỡng quyết định chứ không tạo thêm thông tin phân tách thực sự --- điều này được chứng minh qua $\mathrm{Best\text{-}}F_1$ của LR gốc ($0{,}4904$ tại ngưỡng $0{,}251$) vốn vẫn cao hơn cả LR dùng SMOTE ($0{,}4870$) và ADASYN ($0{,}4882$).
+\end{itemize}
+
+\section{Giai đoạn 5: Các Mô hình Học máy và Học sâu Nâng cao}
+
+Phần này trình bày chi tiết tất cả các kiến trúc nâng cao có trong quy trình thực nghiệm \texttt{train{\ub}copy copy.ipynb}, gồm Simple MLP, Random Forest + MLP Stacking, GLM-offset Boosting, MLP-offset Boosting, GLM trên WoE + XGBoost 4 lá, PLE-32 Wide \& Deep ResMLP, và Tổ hợp GBDT trên WoE. Hình~\ref{fig_adv_arch} minh họa luồng truyền tín hiệu của ba kiến trúc lai tiêu biểu.
+
+\begin{figure*}[!t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.45cm and 0.95cm,
+  blk/.style={rectangle, draw=black!75, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt, minimum height=0.72cm, fill=gray!8},
+  hi/.style={rectangle, draw=blue!70!black, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt, minimum height=0.72cm, fill=blue!8},
+  res/.style={rectangle, draw=teal!75!black, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt, minimum height=0.72cm, fill=teal!10},
+  arr/.style={-{Stealth[length=1.8mm]}, semithick, draw=black!75}
+]
+% Row 1: RF + MLP Stacking
+\node[blk] (r1_in) {25 ĐT GĐ 2\\(75\% Forest / 25\% Head)};
+\node[hi, right=of r1_in] (r1_rf) {Random Forest\\(100 cây, depth=8)};
+\node[blk, right=of r1_rf] (r1_z) {Ma trận xác suất\\$Z \in [0,1]^{N\times 100}$};
+\node[res, right=of r1_z] (r1_mlp) {MLP 1 tầng ẩn\\(64 ReLU $\to$ Sigmoid)};
+\draw[arr] (r1_in) -- (r1_rf);
+\draw[arr] (r1_rf) -- (r1_z);
+\draw[arr] (r1_z) -- (r1_mlp);
+\node[left=0.2cm of r1_in, font=\scriptsize\bfseries] {(A)};
+
+% Row 2: GLM-WoE + XGB4
+\node[blk, below=0.45cm of r1_in] (r2_in) {95 ĐT \texttt{glm{\ub}x}\\(Indicator + 54 WoE)};
+\node[hi, right=of r2_in] (r2_glm) {GLM Logistic ($C=0{,}2$)\\$\eta_{\mathrm{GLM}} = \mathbf{w}^\top\mathbf{x} + b$};
+\node[blk, right=1.35cm of r2_glm] (r2_xgb) {XGBoost 4 lá (\texttt{depth=2})\\Học trên 126 ĐT \texttt{tree{\ub}x}};
+\node[res, right=of r2_xgb] (r2_out) {$\hat{p} = \sigma(\eta_{\mathrm{GLM}} + \sum f_t)$};
+\draw[arr] (r2_in) -- (r2_glm);
+\draw[arr] (r2_glm) -- node[above, font=\tiny, yshift=1pt]{\texttt{base{\ub}margin}} (r2_xgb);
+\draw[arr] (r2_xgb) -- (r2_out);
+\node[left=0.2cm of r2_in, font=\scriptsize\bfseries] {(B)};
+
+% Row 3: PLE-32 Wide & Deep ResMLP
+\node[blk, below=0.45cm of r2_in] (r3_in) {13 Số + 41 Ind.\\+ $\sin/\cos(\text{hour})$};
+\node[hi, right=of r3_in] (r3_ple) {PLE-32 + Concat\\($459$ chiều)};
+\node[blk, right=of r3_ple] (r3_wd) {Nhánh Wide (Linear)\\$+$ Deep (3 ResBlocks, $d=128$)};
+\node[res, right=of r3_wd] (r3_out) {$\hat{p} = \sigma(z_{\mathrm{wide}} + z_{\mathrm{deep}})$};
+\draw[arr] (r3_in) -- (r3_ple);
+\draw[arr] (r3_ple) -- (r3_wd);
+\draw[arr] (r3_wd) -- (r3_out);
+\node[left=0.2cm of r3_in, font=\scriptsize\bfseries] {(C)};
+\end{tikzpicture}%
+}
+\caption{Luồng chạy của ba mô hình nâng cao tiêu biểu: (A) Random Forest + MLP Stacking, (B) GLM trên WoE + XGBoost 4 lá, và (C) PLE-32 + Wide \& Deep ResMLP.}
+\label{fig_adv_arch}
+\end{figure*}
+
+\subsection{Simple 2-Layer MLP (64, 32)}
+\begin{itemize}
+    \item \textbf{Đầu vào}: $25$ đặc trưng GĐ 2 đã chuẩn hóa $13$ biến số bằng \texttt{StandardScaler} (khảo sát trên cả dữ liệu gốc lẫn ADASYN).
+    \item \textbf{Cơ chế và công thức}: Mạng truyền thẳng hai tầng ẩn với hàm kích hoạt ReLU $\phi(u) = \max(0, u)$ và đầu ra sigmoid:
+    \begin{align}
+    \mathbf{h}_1 &= \phi(\mathbf{W}_1 \mathbf{x} + \mathbf{b}_1) \in \mathbb{R}^{64}, \\
+    \mathbf{h}_2 &= \phi(\mathbf{W}_2 \mathbf{h}_1 + \mathbf{b}_2) \in \mathbb{R}^{32}, \\
+    \hat{p} &= \sigma(\mathbf{w}_3^\top \mathbf{h}_2 + b_3).
+    \end{align}
+    Tối ưu bằng Adam (\texttt{batch{\ub}size=512}, tối đa $100$ epoch, dừng sớm theo log-loss nội bộ).
+    \item \textbf{Luồng chạy}: Chuẩn hóa biến số $\to$ lan truyền xuôi qua hai tầng $(64, 32)$ $\to$ tính BCE và cập nhật trọng số bằng Adam $\to$ xuất xác suất lớp gian lận.
+    \item \textbf{Nhận xét}: Trên dữ liệu gốc, MLP đạt $\mathrm{AP}=0{,}4934$, $\mathrm{ROC\text{-}AUC}=0{,}9393$, nhỉnh hơn nhẹ so với LR GĐ 2 ($\mathrm{AP}=0{,}4919$) nhưng kém hơn XGBoost ($\mathrm{AP}=0{,}5046$). Khi huấn luyện kèm ADASYN, các điểm tổng hợp làm mạng bị nhiễu biên khiến AP giảm mạnh xuống $0{,}4504$.
+\end{itemize}
+
+\subsection{Random Forest + MLP Stacking}
+\begin{itemize}
+    \item \textbf{Đầu vào}: $25$ đặc trưng GĐ 2, chia tách phần huấn luyện thành $75\%$ cho rừng (\texttt{X{\ub}forest}) và $25\%$ cho tầng gộp MLP (\texttt{X{\ub}head}, trong đó trích $20\%$ làm \texttt{val{\ub}loss}).
+    \item \textbf{Cơ chế và công thức}: Thay vì lấy trung bình đều $\frac{1}{100}\sum_j \hat{p}_j(\mathbf{x})$ như Random Forest chuẩn, kiến trúc xem xác suất đầu ra của từng cây như một biểu diễn không gian mới $\mathbf{z}(\mathbf{x}) = [\hat{p}_1(\mathbf{x}), \dots, \hat{p}_{100}(\mathbf{x})]^\top \in [0, 1]^{100}$, rồi học trọng số kết hợp phi tuyến qua một lớp ẩn $64$ nơ-ron ReLU:
+    \begin{equation}
+    \hat{p}_{\mathrm{stack}}(\mathbf{x}) = \sigma\!\left(\mathbf{w}_2^\top \phi(\mathbf{W}_1 \mathbf{z}(\mathbf{x}) + \mathbf{b}_1) + b_2\right).
+    \end{equation}
+    \item \textbf{Luồng chạy}: Huấn luyện $100$ cây RF trên $75\%$ dữ liệu $\to$ biến đổi $25\%$ dữ liệu còn lại thành ma trận $\mathbf{Z} \in \mathbb{R}^{N_{\mathrm{head}} \times 100}$ $\to$ huấn luyện MLP bằng \texttt{partial{\ub}fit} qua $50$ epoch có theo dõi \texttt{val{\ub}loss}.
+    \item \textbf{Nhận xét và điểm yếu}: Trên dữ liệu gốc, tầng xếp chồng MLP giúp nâng AP từ $0{,}4417$ (RF chuẩn) lên $0{,}4526$ và đẩy Precision từ $40{,}51\%$ lên $71{,}41\%$. Tuy nhiên, do tách dữ liệu làm rừng chỉ được học trên $75\%$ mẫu Train và $20\%$ còn lại cho MLP, cùng hiện tượng quá khớp nhẹ sau epoch $34$ (Hình~\ref{fig_training_curves}(a): \texttt{val{\ub}loss} chạm đáy $0{,}0509$ quanh epoch $34$ rồi tăng nhẹ lên $0{,}0514$ ở epoch $50$), hiệu năng vẫn thấp hơn đáng kể so với XGBoost.
+\end{itemize}
+
+\subsection{GLM-offset Boosting và MLP-offset Boosting}
+\begin{itemize}
+    \item \textbf{Đầu vào}: $25$ đặc trưng GĐ 2 đã chuẩn hóa. Cần lưu ý phát hiện kỹ thuật quan trọng từ mã nguồn gốc của notebook: ở Mục 2.3 trong \texttt{train{\ub}copy copy.ipynb}, việc gọi nhầm \texttt{offset{\ub}scaler.\allowbreak fit{\ub}transform(\allowbreak X{\ub}test{\ub}selected)} trên tập Val (thay vì \texttt{transform}) và dùng hàm dự đoán chưa chuẩn hóa ở Mục 2.4 đã làm sụp đổ kết quả xuống $\mathrm{AP}=0{,}1255$ (GLM-offset) và $0{,}1710$ (MLP-offset). Báo cáo này đã sửa triệt để lỗi chuẩn hóa để phản ánh đúng năng lực thực của kiến trúc.
+    \item \textbf{Cơ chế và công thức}: Mô hình nền $g_0(\mathbf{x})$ (Hồi quy Logistic cho GLM-offset, hoặc MLP $25$ nơ-ron ReLU cho MLP-offset) ước lượng logit tiên nghiệm $m_i = g_0(\mathbf{x}_i)$, truyền làm \texttt{base{\ub}margin} cố định cho XGBoost ($300$ cây, \texttt{max{\ub}depth=5}) chỉ học phần dư phi tuyến:
+    \begin{align}
+    \hat{p}_i &= \sigma\!\left(m_i + \sum_{t=1}^{300} \nu f_t(\mathbf{x}_i)\right), \\
+    m_i &= \begin{cases} \mathbf{w}^\top \mathbf{x}_i + b & \text{(GLM)}, \\ \mathbf{v}_2^\top \phi(\mathbf{V}_1 \mathbf{x}_i + \mathbf{c}_1) + c_2 & \text{(MLP)}. \end{cases}
+    \end{align}
+    \item \textbf{Luồng chạy}: Fit \texttt{StandardScaler} trên Train $\to$ huấn luyện $g_0$ trên Train $\to$ trích logit $m_{\mathrm{train}}, m_{\mathrm{val}}$ $\to$ huấn luyện XGBoost với \texttt{base{\ub}margin} $= m_{\mathrm{train}}$ $\to$ dự đoán trên Val bằng \texttt{transform} và \texttt{base{\ub}margin} $= m_{\mathrm{val}}$.
+    \item \textbf{Nhận xét}: Khi loại bỏ lỗi \texttt{fit{\ub}transform} và không dùng ADASYN, \textbf{GLM-offset Boosting} vươn lên $\mathrm{AP}=0{,}5144$, $\mathrm{ROC\text{-}AUC}=0{,}9447$ và $F_1=0{,}4534$ --- vượt trội cả XGBoost đơn lẻ trên cùng tập $25$ đặc trưng ($\mathrm{AP}=0{,}5046$). Điều này chứng minh việc để GLM gánh phần xu hướng tuyến tính tổng thể giúp cây boosting tập trung chia cắt các tương tác cục bộ hiệu quả hơn. Trong khi đó, MLP-offset Boosting đạt $\mathrm{AP}=0{,}5066$, $\mathrm{ROC\text{-}AUC}=0{,}9436$, thấp hơn GLM-offset một phần do mạng MLP $50$ epoch dễ tạo margin quá tự tin hoặc chưa hội tụ hoàn toàn trước khi boosting. Nếu dùng ADASYN, cả hai biến thể offset đều giảm AP ($0{,}5144 \to 0{,}5106$ và $0{,}5066 \to 0{,}4989$).
+\end{itemize}
+
+\subsection{GLM trên WoE + XGBoost 4 lá (\texttt{max{\ub}depth=2})}
+\begin{itemize}
+    \item \textbf{Đầu vào}: Giai đoạn tuyến tính dùng \texttt{glm{\ub}x} ($95$ đặc trưng: $41$ chỉ báo $+$ $54$ WoE); giai đoạn boosting dùng \texttt{tree{\ub}x} ($126$ đặc trưng gồm thêm $13$ số gốc và $18$ chữ số thập phân).
+    \item \textbf{Cơ chế và công thức}: Kết hợp sức mạnh biểu diễn log-odds của WoE với các cây nông tối đa $4$ lá (\texttt{max{\ub}depth=2}, chỉ cho phép tối đa tương tác bậc 2 trong mỗi cây), điều chuẩn mạnh (\texttt{reg{\ub}lambda=10}, \texttt{max{\ub}bin=1023}, \texttt{colsample{\ub}bytree=0.6}, \texttt{learning{\ub}rate=0.035}) và dừng sớm (\texttt{early{\ub}stopping{\ub}rounds=100}) theo ROC-AUC validation:
+    \begin{equation}
+    \hat{p}_i = \sigma\!\left(\eta_{\mathrm{GLM}}(\mathbf{x}_i^{\mathrm{glm}}) + \sum_{t=1}^{T^*} \nu f_t^{\mathrm{depth}=2}(\mathbf{x}_i^{\mathrm{tree}})\right).
+    \end{equation}
+    \item \textbf{Luồng chạy}: Tạo ma trận OOF WoE $\to$ huấn luyện Logistic Regression ($C=0{,}2$) lấy logit $\eta_{\mathrm{GLM}}$ $\to$ truyền $\eta_{\mathrm{GLM}}$ làm \texttt{base{\ub}margin} cho XGBoost \texttt{depth=2} $\to$ dừng sớm tại vòng tốt nhất ($T^* = 66$ vòng).
+    \item \textbf{Nhận xét}: Đây là mô hình đơn lẻ mạnh nhất trong toàn bộ nghiên cứu, đạt $\mathrm{AP}=\mathbf{0{,}5277}$, $\mathrm{ROC\text{-}AUC}=\mathbf{0{,}9474}$, $\mathrm{LogLoss}=\mathbf{0{,}0450}$ và $\mathrm{Best\text{-}}F_1=\mathbf{0{,}5138}$. Nhờ $\eta_{\mathrm{GLM}}$ đã giải thích phần lớn cấu trúc cộng tính từ WoE, chỉ cần $66$ cây $4$ lá đủ để bù đắp nốt các tương tác phi tuyến tinh vi mà không gây quá khớp.
+\end{itemize}
+
+\subsection{PLE-32 + Wide \& Deep ResMLP}
+\begin{itemize}
+    \item \textbf{Đầu vào}: $13$ biến số gốc, $41$ cột chỉ báo chuẩn hóa bằng \texttt{StandardScaler}, và mã hóa lượng giác chu kỳ giờ $\sin(2\pi h / 24), \cos(2\pi h / 24)$ với $h = \text{time\_of\_day\_hour}$.
+    \item \textbf{Cơ chế và công thức}: Mỗi biến số $x_j$ được chia thành $32$ khoảng theo $33$ phân vị $[q_{j,0}, \dots, q_{j,32}]$ học trên Train và mã hóa thành vectơ $32$ chiều bằng Piecewise Linear Encoding (PLE):
+    \begin{equation}
+    \mathrm{PLE}_{j,b}(x_j) = \mathrm{clip}\!\left(\frac{x_j - q_{j,b-1}}{q_{j,b} - q_{j,b-1}}, 0, 1\right)
+    \end{equation}
+    với $b=1,\dots,32$ (nếu $q_{j,b}=q_{j,b-1}$, đầu ra gán $0$). Ghép $13 \times 32 = 416$ chiều PLE với $41$ chỉ báo và $2$ thành phần lượng giác thành vectơ $\tilde{\mathbf{x}} \in \mathbb{R}^{459}$. Mạng kết hợp một nhánh tuyến tính (\textit{Wide}) và một nhánh sâu (\textit{Deep}) gồm $3$ khối residual chuẩn hóa tầng (\textit{LayerNorm} $\to$ \textit{Linear(128)} $\to$ \textit{SiLU} $\to$ \textit{Dropout(0,2)} $\to$ \textit{Linear(128)}):
+    \begin{align}
+    \mathbf{u}^{(l+1)} &= \mathbf{u}^{(l)} + \mathcal{F}_{\mathrm{Res}}(\mathbf{u}^{(l)}), \\
+    \hat{p} &= \sigma\!\left(\mathbf{w}_{\mathrm{wide}}^\top \tilde{\mathbf{x}} + z_{\mathrm{deep}}(\tilde{\mathbf{x}})\right).
+    \end{align}
+    \item \textbf{Luồng chạy}: Tính $33$ phân vị trên Train $\to$ qua lớp \texttt{PiecewiseLinearEncoding} ghép đặc trưng thành $459$ chiều $\to$ huấn luyện bằng AdamW (\texttt{lr=1e-3}, \texttt{BCEWithLogitsLoss}, batch $1024$) trong tối đa $30$ epoch $\to$ dừng sớm với \texttt{patience=5} và khôi phục trọng số tại epoch có Val ROC-AUC cao nhất.
+    \item \textbf{Nhận xét}: Hình~\ref{fig_training_curves}(b) cho thấy Val ROC-AUC đạt đỉnh tại epoch $10$ ($0{,}942185$) và dừng sớm ở epoch $15$. Với $\mathrm{AP}=0{,}5056$, đây là mô hình học sâu thuần túy mạnh nhất trên dữ liệu gốc (vượt Simple MLP $0{,}4934$ và tương đương XGBoost GĐ 2 $0{,}5046$), đạt Precision cao nhất toàn bảng ở ngưỡng $0{,}5$ ($82{,}20\%$), song vẫn thấp hơn nhánh GLM-WoE khoảng $0{,}022$ điểm AP và tốn thời gian huấn luyện dài nhất ($133{,}1\text{s}$ trên CPU).
+\end{itemize}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_training_curves.pdf}
+\caption{Diễn biến huấn luyện của các mô hình mạng nơ-ron: (a) Log-loss Train/Val của RF + MLP Stacking qua 50 epoch; (b) ROC-AUC Validation của PLE-32 Wide \& Deep ResMLP qua 15 epoch.}
+\label{fig_training_curves}
+\end{figure}
+
+\subsection{Tổ hợp GBDT trên WoE và Weighted Ensemble}
+\begin{itemize}
+    \item \textbf{Đầu vào}: Cùng ma trận \texttt{tree{\ub}x} ($126$ chiều) cho ba bộ GBDT độc lập: \textbf{CatBoost} ($300$ cây đối xứng \texttt{depth=4}, \texttt{l2{\ub}leaf{\ub}reg=10}), \textbf{LightGBM} ($300$ cây phân nhánh theo lá \texttt{num{\ub}leaves=15}, \texttt{lambda{\ub}l2=10}), và \textbf{XGBoost} ($300$ cây \texttt{depth=3}, \texttt{reg{\ub}lambda=10}).
+    \item \textbf{Cơ chế và luồng chạy}: Pha trộn tuyến tính xác suất hậu nghiệm từ bốn nguồn có cơ chế phân tách cây khác nhau (cây đối xứng oblivious, leaf-wise, depth-wise và GLM-offset 4 lá):
+    \begin{align}
+    \hat{p}_{\mathrm{ens}} &= 0{,}10\,\hat{p}_{\mathrm{CB}} + 0{,}20\,\hat{p}_{\mathrm{LGB}} \nonumber \\
+    &\quad + 0{,}15\,\hat{p}_{\mathrm{XGB3}} + 0{,}55\,\hat{p}_{\mathrm{GLM\text{-}WoE+XGB4}}.
+    \end{align}
+    \item \textbf{Nhận xét}: Trong ba GBDT độc lập trên \texttt{tree{\ub}x}, LightGBM đạt kết quả tốt nhất ($\mathrm{AP}=0{,}5187$, $\mathrm{AUC}=0{,}9467$). Khi kết hợp có trọng số, \textbf{Weighted Ensemble (WoE)} đạt đỉnh cao nhất toàn bộ thực nghiệm với $\mathbf{AP = 0{,}5283}$ và $\mathbf{ROC\text{-}AUC = 0{,}9474}$.
+\end{itemize}
+
+\section{Tổng hợp So sánh Toàn diện}
+
+Bảng~\ref{tab_stage5_all} cùng Hình~\ref{fig_stage5_comparison} và Hình~\ref{fig_roc_pr_curves} tổng hợp hiệu năng của toàn bộ nhóm mô hình nâng cao trên cùng tập Validation ($139.992$ giao dịch). Bên cạnh đó, Bảng~\ref{tab_submissions} ghi nhận lại kết quả chấm điểm thực tế trên tệp \texttt{data/test.csv} đã được ghi trong nhật ký của \texttt{train{\ub}copy copy.ipynb} cho $6$ lượt nộp tiêu biểu.
+
+\begin{table*}[!t]
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\caption{Bảng tổng hợp hiệu năng các mô hình nâng cao (Giai đoạn 5) trên tập Validation (139.992 giao dịch)}
+\label{tab_stage5_all}
+\centering
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+\textbf{Mô hình nâng cao} & \textbf{AP} & \textbf{ROC-AUC} & \textbf{LogLoss} & \textbf{Prec@0,5} & \textbf{Rec@0,5} & \textbf{F1@0,5} & \textbf{Best-$F_1$} & \textbf{Time (s)} \\
+\midrule
+Simple MLP (64, 32) [Original] & 0,4934 & 0,9393 & 0,0474 & 0,7573 & 0,3015 & 0,4313 & 0,4935 & 16,28 \\
+Simple MLP (64, 32) [ADASYN] & 0,4504 & 0,9284 & 0,0513 & 0,6488 & 0,3208 & 0,4293 & 0,4566 & 42,33 \\
+RF + MLP Stacking [Original] & 0,4526 & 0,9317 & 0,0501 & 0,7141 & 0,2746 & 0,3967 & 0,4584 & 22,38 \\
+RF + MLP Stacking [ADASYN] & 0,4323 & 0,9325 & 0,0546 & 0,5115 & \textbf{0,3892} & 0,4421 & 0,4449 & 20,29 \\
+GLM-offset Boosting [Original] & 0,5144 & 0,9447 & 0,0459 & 0,7828 & 0,3191 & 0,4534 & 0,5004 & 6,51 \\
+GLM-offset Boosting [ADASYN] & 0,5106 & 0,9434 & 0,0464 & 0,7684 & 0,3178 & 0,4496 & 0,5002 & 6,57 \\
+MLP-offset Boosting [Original] & 0,5066 & 0,9436 & 0,0463 & 0,7673 & 0,3075 & 0,4391 & 0,5007 & 17,34 \\
+MLP-offset Boosting [ADASYN] & 0,4989 & 0,9420 & 0,0470 & 0,7401 & 0,3045 & 0,4315 & 0,4922 & 16,54 \\
+PLE-32 + Wide \& Deep ResMLP & 0,5056 & 0,9422 & 0,0474 & \textbf{0,8220} & 0,2648 & 0,4005 & 0,4961 & 133,06 \\
+\midrule
+GLM trên WoE ($C=0{,}2$) & 0,5257 & 0,9471 & 0,0451 & 0,7822 & 0,3225 & 0,4567 & 0,5118 & 2,89 \\
+CatBoost (WoE, 126 ĐT) & 0,5132 & 0,9423 & 0,0463 & 0,8007 & 0,2938 & 0,4299 & 0,4999 & 14,89 \\
+LightGBM (WoE, 126 ĐT) & 0,5187 & 0,9467 & 0,0456 & 0,7738 & 0,3058 & 0,4384 & 0,5037 & 11,21 \\
+XGBoost depth=3 (WoE, 126 ĐT) & 0,5126 & 0,9451 & 0,0463 & 0,8098 & 0,2750 & 0,4106 & 0,5014 & 12,18 \\
+GLM-WoE + XGBoost 4 lá & 0,5277 & \textbf{0,9474} & \textbf{0,0450} & 0,7797 & 0,3255 & \textbf{0,4593} & \textbf{0,5138} & 13,07 \\
+Weighted Ensemble (WoE) & \textbf{0,5283} & \textbf{0,9474} & 0,0451 & 0,7942 & 0,3071 & 0,4429 & 0,5111 & --- \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_stage5_comparison.pdf}
+\caption{Xếp hạng các mô hình nâng cao trên tập Validation theo (a) Average Precision và (b) ROC-AUC.}
+\label{fig_stage5_comparison}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_roc_pr_curves.pdf}
+\caption{Đường cong (a) ROC và (b) Precision--Recall trên 139.992 giao dịch Validation của các mô hình nâng cao tiêu biểu.}
+\label{fig_roc_pr_curves}
+\end{figure*}
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\caption{Điểm Submission thực tế trích xuất từ nhật ký \texttt{train{\ub}copy copy.ipynb} trên 6 lượt nộp tiêu biểu}
+\label{tab_submissions}
+\centering
+\scriptsize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+\textbf{Phương pháp} & \textbf{Tệp submission} & \textbf{Điểm} \\
+\midrule
+GLM-offset boosting & \texttt{glm{\ub}offset{\ub}boosting{\ub}...csv} & \textbf{0,94713} \\
+XGBoost & \texttt{xgb{\ub}submission.csv} & 0,94441 \\
+Simple MLP & \texttt{mlp{\ub}submission.csv} & 0,93668 \\
+Random Forest + MLP & \texttt{rf{\ub}mlp{\ub}submission.csv} & 0,93539 \\
+Random Forest & \texttt{rf{\ub}submission.csv} & 0,92932 \\
+Decision Tree & \texttt{submission.csv} & 0,89428 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Từ toàn bộ chuỗi thực nghiệm và đối chiếu với Bảng~\ref{tab_submissions}, có thể khẳng định ba quy luật tổng quát:
+\begin{enumerate}
+    \item \textbf{Biểu diễn đặc trưng quyết định trần hiệu năng}: Trên cùng bài toán gian lận thẻ, chuyển từ mã hóa thô sang Out-of-Fold WoE kết hợp phân rã chữ số, khoảng phân vị và cặp tương tác đã mang lại bước nhảy $+0{,}0338$ AP cho Logistic Regression và $+0{,}0231$ AP cho cụm mô hình lai --- lớn hơn nhiều so với việc đổi thuật toán từ LR sang MLP hay Random Forest trên đặc trưng thô.
+    \item \textbf{Mô hình lai tuyến tính + boosting vượt trội từng thành phần}: Tách riêng phần cộng tính cho GLM làm \texttt{base{\ub}margin} và để XGBoost hiệu chỉnh phần dư giúp cả hai biến thể (GLM-offset trên 25 ĐT: AP $0{,}5144$ so với XGB $0{,}5046$; GLM-WoE + XGB 4 lá: AP $0{,}5277$ so với GLM-WoE $0{,}5257$) đều đạt điểm cao hơn mô hình đơn lẻ và giữ LogLoss hiệu chỉnh tốt nhất ($0{,}0450$).
+    \item \textbf{Không cần oversampling cho bài toán xếp hạng xác suất}: SMOTE và ADASYN làm méo phân phối tiên nghiệm và sinh nhiễu trên biến phân loại, dẫn đến suy giảm AP, ROC-AUC và LogLoss ở hầu hết mọi kiến trúc. Thay vào đó, huấn luyện trên phân phối gốc kết hợp hiệu chỉnh ngưỡng quyết định $\tau$ (quanh $0{,}23$--$0{,}28$ cho $\mathrm{Best\text{-}}F_1 \approx 0{,}514$) cho kết quả vượt trội cả về độ chính xác lẫn chất lượng xác suất.
+\end{enumerate}
+
+\section{Kết luận}
+
+Báo cáo đã trình bày một đánh giá thực nghiệm toàn diện cho bài toán phát hiện gian lận thẻ thanh toán trên tập dữ liệu $999.944$ giao dịch (gồm $559.968$ Train, $139.992$ Validation và $299.984$ Test). Phân tích EDA khẳng định tính đồng nhất phân phối giữa ba tập ($\mathrm{KS} < 0{,}38$ điểm \%) và mức độ mất cân bằng nghiêm trọng ($1{,}67\%$ gian lận). Qua bốn giai đoạn tiến hóa đặc trưng trên bốn mô hình cơ sở, kỹ thuật Weight of Evidence ngoài mẫu tỏ ra vượt trội hoàn toàn so với chọn đặc trưng $\chi^2$ đơn biến và hai kỹ thuật tăng mẫu SMOTE/ADASYN. Ở tầng mô hình nâng cao, kiến trúc \textbf{GLM-WoE + XGBoost 4 lá} đạt $\mathrm{AP}=0{,}5277$, $\mathrm{ROC\text{-}AUC}=0{,}9474$, $\mathrm{Best\text{-}}F_1=0{,}5138$, và \textbf{Weighted Ensemble trên WoE} đạt kết quả cao nhất với $\mathrm{AP}=0{,}5283$, $\mathrm{ROC\text{-}AUC}=0{,}9474$. Trong hướng phát triển tiếp theo, việc tối ưu hóa ngưỡng $\tau$ theo chi phí nghiệp vụ thực tế và kiểm tra độ ổn định theo thời gian sẽ giúp hoàn thiện khả năng triển khai thực tiễn của hệ thống.
+
+\balance
+
+\begin{thebibliography}{9}
+
+\bibitem{chawla2002smote}
+N.~V. Chawla, K.~W. Bowyer, L.~O. Hall, and W.~P. Kegelmeyer, ``SMOTE: Synthetic Minority Over-sampling Technique,'' \emph{Journal of Artificial Intelligence Research}, vol.~16, pp.~321--357, 2002.
+
+\bibitem{he2008adasyn}
+H.~He, Y.~Bai, E.~A. Garcia, and S.~Li, ``ADASYN: Adaptive Synthetic Sampling Approach for Imbalanced Learning,'' in \emph{Proc. IEEE Int. Joint Conf. Neural Networks (IJCNN)}, 2008, pp.~1322--1328.
+
+\bibitem{chen2016xgboost}
+T.~Chen and C.~Guestrin, ``XGBoost: A Scalable Tree Boosting System,'' in \emph{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining}, 2016, pp.~785--794.
+
+\bibitem{siddiqi2017woe}
+N.~Siddiqi, \emph{Intelligent Credit Scoring: Building and Implementing Better Credit Risk Scorecards}, 2nd~ed.\hskip 1em plus 0.5em minus 0.4em\relax Hoboken, NJ: Wiley, 2017.
+
+\bibitem{gorishniy2022embeddings}
+Y.~Gorishniy, I.~Rubachev, and A.~Babenko, ``On Embeddings for Numerical Features in Tabular Deep Learning,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~35, 2022, pp.~24991--25004.
+
+\bibitem{cheng2016widedeep}
+H.-T. Cheng \emph{et al.}, ``Wide \& Deep Learning for Recommender Systems,'' in \emph{Proc. 1st Workshop on Deep Learning for Recommender Systems (DLRS)}, 2016, pp.~7--10.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,65 @@
+\relax 
+\@writefile{toc}{\contentsline {section}{\numberline {I}Giới thiệu và Phát biểu Bài toán}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Khám phá và Phân tích Dữ liệu (Train, Val, Test)}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Cấu trúc Dữ liệu và Giao thức Phân chia}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Phân tích Đặc trưng Số và Tương quan}{}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Kiến trúc tổng thể 5 giai đoạn thực nghiệm từ khám phá dữ liệu đến các mô hình lai và tổ hợp nâng cao.}}{}{}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig_pipeline_overview}{{1}{}{}{figure.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Thống kê 13 đặc trưng số trên Train, Val, Test và khoảng cách phân phối Kolmogorov--Smirnov (KS)}}{}{}\protected@file@percent }
+\newlabel{tab_num_eda}{{I}{}{}{table.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces (a) Quy mô và tỷ lệ nhãn trên ba tập Train, Val, Test; (b) Tương quan tuyến tính Pearson giữa từng đặc trưng số với nhãn \texttt  {is{\ub  }fraud} trên tập Train.}}{}{}\protected@file@percent }
+\newlabel{fig_eda_overview}{{2}{}{}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Ma trận tương quan Pearson giữa 13 đặc trưng số và nhãn \texttt  {is{\ub  }fraud} trên tập Train.}}{}{}\protected@file@percent }
+\newlabel{fig_corr_heatmap}{{3}{}{}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Phân tích Đặc trưng Phân loại, Boolean và Tính Đồng nhất Phân phối}{}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Tỷ lệ gian lận (\%) theo từng nhóm giá trị trên tập Train và Val: (a) \texttt  {merchant{\ub  }category}, (b) \texttt  {auth{\ub  }method}, và (c) so sánh giữa giá trị True và False của 6 cờ Boolean.}}{}{}\protected@file@percent }
+\newlabel{fig_cat_bool_fraud}{{4}{}{}{figure.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Chỉ số Đánh giá và Nền tảng Toán học}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Chỉ số tại Ngưỡng Quyết định $\tau $}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Chỉ số Đánh giá Xếp hạng và Hiệu chỉnh Xác suất}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Tiến trình Huấn luyện Cơ sở qua 4 Giai đoạn (LR, DT, RF, XGB)}{}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Đối chiếu phân phối giữa Train, Val và Test: (a) Hàm phân phối tích lũy của $\ln (1+\mathrm  {amount\_usd})$, (b) Tỷ trọng nhóm \texttt  {auth{\ub  }method}, và (c) Boxplot chuẩn hóa giữa giao dịch hợp lệ và gian lận của bốn biến số tiêu biểu trên Train.}}{}{}\protected@file@percent }
+\newlabel{fig_dist_train_val_test}{{5}{}{}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Cơ chế, Đầu vào và Luồng chạy của 4 Mô hình Cơ sở}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-A}1}Logistic Regression (GLM Nhị phân)}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-A}2}Decision Tree}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-A}3}Random Forest}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-A}4}XGBoost (Extreme Gradient Boosting)}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Giai đoạn 1: Mã hóa Đặc trưng Đơn giản (54 Đặc trưng)}{}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Xếp hạng 20 đặc trưng One-Hot và Boolean có điểm $\chi ^2$ cao nhất trên tập Train cùng ngưỡng chọn Top $K=12$.}}{}{}\protected@file@percent }
+\newlabel{fig_chi2_scores}{{6}{}{}{figure.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Giai đoạn 2: Lựa chọn Đặc trưng bằng Kiểm định $\chi ^2$ (25 Đặc trưng)}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Giai đoạn 3: Kỹ thuật Weight of Evidence (WoE) và Đặc trưng Dẫn xuất}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Giai đoạn 4: Kỹ thuật Lấy mẫu lại (SMOTE và ADASYN)}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Giai đoạn 5: Các Mô hình Học máy và Học sâu Nâng cao}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Simple 2-Layer MLP (64, 32)}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Random Forest + MLP Stacking}{}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Kết quả đánh giá 4 mô hình cơ sở qua 4 giai đoạn kỹ thuật đặc trưng trên tập Validation (139.992 giao dịch, 2.338 gian lận)}}{}{}\protected@file@percent }
+\newlabel{tab_stages_1_to_4}{{II}{}{}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Diễn biến hiệu năng của 4 mô hình cơ sở qua 5 kịch bản (GĐ 1 đến GĐ 4b): (a) Average Precision, (b) ROC-AUC, và (c) F1-score tại ngưỡng 0,5.}}{}{}\protected@file@percent }
+\newlabel{fig_stages_progression}{{7}{}{}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Luồng chạy của ba mô hình nâng cao tiêu biểu: (A) Random Forest + MLP Stacking, (B) GLM trên WoE + XGBoost 4 lá, và (C) PLE-32 + Wide \& Deep ResMLP.}}{}{}\protected@file@percent }
+\newlabel{fig_adv_arch}{{8}{}{}{figure.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}GLM-offset Boosting và MLP-offset Boosting}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}GLM trên WoE + XGBoost 4 lá (\texttt  {max{\ub  }depth=2})}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}PLE-32 + Wide \& Deep ResMLP}{}{}\protected@file@percent }
+\bibcite{chawla2002smote}{1}
+\bibcite{he2008adasyn}{2}
+\bibcite{chen2016xgboost}{3}
+\bibcite{siddiqi2017woe}{4}
+\bibcite{gorishniy2022embeddings}{5}
+\bibcite{cheng2016widedeep}{6}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Diễn biến huấn luyện của các mô hình mạng nơ-ron: (a) Log-loss Train/Val của RF + MLP Stacking qua 50 epoch; (b) ROC-AUC Validation của PLE-32 Wide \& Deep ResMLP qua 15 epoch.}}{}{}\protected@file@percent }
+\newlabel{fig_training_curves}{{9}{}{}{figure.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}Tổ hợp GBDT trên WoE và Weighted Ensemble}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Tổng hợp So sánh Toàn diện}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Kết luận}{}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{T\`ai li\d \ecircumflex u}{}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Bảng tổng hợp hiệu năng các mô hình nâng cao (Giai đoạn 5) trên tập Validation (139.992 giao dịch)}}{}{}\protected@file@percent }
+\newlabel{tab_stage5_all}{{III}{}{}{table.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Xếp hạng các mô hình nâng cao trên tập Validation theo (a) Average Precision và (b) ROC-AUC.}}{}{}\protected@file@percent }
+\newlabel{fig_stage5_comparison}{{10}{}{}{figure.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Đường cong (a) ROC và (b) Precision--Recall trên 139.992 giao dịch Validation của các mô hình nâng cao tiêu biểu.}}{}{}\protected@file@percent }
+\newlabel{fig_roc_pr_curves}{{11}{}{}{figure.11}{}}
+\gdef \@abspage@last{12}
